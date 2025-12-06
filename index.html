@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Alke Wallet - Login</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles-dark.css">
+</head>
+<body>
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card p-4">
+        <div class="card-header text-center">Inicio de sesión</div>
+        <div class="card-body">
+            <div id="errorMessage" class="alert alert-danger" style="display: none;">Credenciales incorrectas o usuario no registrado.</div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control" id="email" placeholder="Ingresa email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" class="form-control" id="password" placeholder="Ingresa contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Iniciar sesión</button>
+            </form>
+            <a href="register.html" class="btn btn-link btn-block mt-3">¿No tienes cuenta? Regístrate aquí</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script>
+    function setLocalStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // ⭐ USO DE JQUERY: $(document).ready() y .on('submit')
+    $(document).ready(function() {
+        localStorage.removeItem('isAuthenticated');
+
+        $('#loginForm').on('submit', function(event) {
+            event.preventDefault();
+
+            // ⭐ USO DE JQUERY: Selectores $() y .val()
+            const emailInput = $('#email').val();
+            const passwordInput = $('#password').val();
+            const errorMessage = $('#errorMessage');
+
+            const storedEmail = localStorage.getItem('registeredEmail');
+            const storedPassword = localStorage.getItem('registeredPassword');
+
+            if (emailInput === storedEmail && passwordInput === storedPassword) {
+                errorMessage.hide(); // ⭐ USO DE JQUERY: .hide()
+                setLocalStorage('isAuthenticated', true);
+                window.location.href = 'menu.html';
+            } else {
+                errorMessage.show(); // ⭐ USO DE JQUERY: .show()
+            }
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Alke Wallet - Depositar</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles-dark.css">
+</head>
+<body>
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card p-4">
+        <h2 class="text-primary mb-4 text-center">Depositar</h2>
+        <form id="depositForm">
+            <div class="form-group">
+                <label for="depositAmount">Monto a depositar:</label>
+                <input type="number" class="form-control" id="depositAmount" placeholder="Ingresa el monto" required min="1">
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Realizar depósito</button>
+        </form>
+        <a href="menu.html" class="btn btn-secondary btn-block mt-3">Volver al Menú Principal</a>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    function getLocalStorage(key, defaultValue) {
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : defaultValue;
+    }
+
+    function setLocalStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // ⭐ USO DE JQUERY: $(document).ready() y .on('submit')
+    $(document).ready(function() {
+        $('#depositForm').on('submit', (event) => {
+            event.preventDefault();
+
+            // ⭐ USO DE JQUERY: Selector $() y .val()
+            const depositAmount = parseFloat($('#depositAmount').val());
+
+            if (isNaN(depositAmount) || depositAmount <= 0) {
+                alert('Por favor, ingresa un monto válido y positivo.');
+                return;
+            }
+
+            let currentBalance = getLocalStorage('walletBalance', 0);
+            let transactions = getLocalStorage('walletTransactions', []);
+
+            currentBalance += depositAmount;
+            setLocalStorage('walletBalance', currentBalance);
+
+            const newTransaction = {
+                type: 'depósito',
+                amount: depositAmount,
+                date: new Date().toLocaleString()
+            };
+            transactions.push(newTransaction);
+
+            if (transactions.length > 10) transactions.shift();
+            setLocalStorage('walletTransactions', transactions);
+
+            alert(`Depósito de $${depositAmount.toFixed(2)} realizado. Nuevo saldo: $${currentBalance.toFixed(2)}`);
+
+            window.location.href = 'menu.html';
+        });
+    });
+</script>
+</body>
+</html>

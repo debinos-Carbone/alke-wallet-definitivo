@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Alke Wallet - Menú Principal</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles-dark.css"> </head>
+<body>
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card p-4">
+        <h2 class="text-primary mb-4 text-center">Menú Principal</h2>
+
+        <div class="text-center mb-4 p-3 border rounded" style="background-color: var(--card-bg);">
+            <p class="text-muted mb-1">Saldo Actual</p>
+            <h4 id="currentBalance" style="font-size: 2.2rem;">$0.00</h4>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-6 pr-1">
+                <a href="deposit.html" class="btn btn-primary btn-block">Depositar</a>
+            </div>
+            <div class="col-6 pl-1">
+                <a href="sendmoney.html" class="btn btn-info btn-block">Enviar Dinero</a>
+            </div>
+        </div>
+
+        <h4 class="mb-3">Últimos Movimientos</h4>
+        <ul class="list-group mb-4" id="transactionList">
+        </ul>
+
+        <a href="transactions.html" class="btn btn-secondary btn-block mt-3">Ver Historial Completo</a>
+        <a href="#" onclick="logout()" class="btn btn-secondary btn-block mt-3">Cerrar Sesión</a>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script>
+    function getLocalStorage(key, defaultValue) {
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : defaultValue;
+    }
+
+    function setLocalStorage(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.replace('index.html');
+    }
+
+    // ⭐ USO DE JQUERY: displayData ahora usa selectores jQuery
+    function displayData() {
+        const $balanceElement = $('#currentBalance');
+        const $transactionList = $('#transactionList');
+
+        let currentBalance = getLocalStorage('walletBalance', 0);
+        $balanceElement.text(`$${currentBalance.toFixed(2)}`); // ⭐ .text() para actualizar saldo
+
+        let transactions = getLocalStorage('walletTransactions', []);
+        $transactionList.empty(); // ⭐ .empty() para limpiar lista
+        const displayLimit = 5;
+
+        if (transactions.length > 0) {
+            const recentTransactions = [...transactions].reverse().slice(0, displayLimit);
+
+            recentTransactions.forEach(transaction => {
+                let amountDisplay = `$${Math.abs(transaction.amount).toFixed(2)}`;
+                let typeText = transaction.type ? transaction.type.toUpperCase() : 'MOVIMIENTO';
+                let listItemClass = 'list-group-item d-flex justify-content-between align-items-center';
+
+                if (transaction.type === 'depósito' || transaction.type === 'recibido') {
+                    amountDisplay = `+${amountDisplay}`;
+                    listItemClass += ' list-group-item-success';
+                } else if (transaction.type === 'envío') {
+                    amountDisplay = `-${amountDisplay}`;
+                    listItemClass += ' list-group-item-danger';
+                }
+
+                // ⭐ USO DE JQUERY: .append() para añadir elementos
+                $transactionList.append(`
+                    <li class="${listItemClass}">
+                        <div class="flex-grow-1">
+                            <strong>${typeText}</strong>
+                            <small class="text-muted d-block">${transaction.date}</small>
+                        </div>
+                        <span class="font-weight-bold">${amountDisplay}</span>
+                    </li>
+                `);
+            });
+        } else {
+            $transactionList.append('<li class="list-group-item">No hay movimientos recientes.</li>');
+        }
+    }
+
+    // ⭐ USO DE JQUERY: $(document).ready() para inicializar
+    $(document).ready(function() {
+        const isAuthenticated = getLocalStorage('isAuthenticated', false);
+
+        if (!isAuthenticated) {
+            window.location.replace('index.html');
+            return;
+        }
+
+        const initialBalance = 5000;
+        let storedBalance = localStorage.getItem('walletBalance');
+
+        if (storedBalance === null || isNaN(getLocalStorage('walletBalance', NaN))) {
+            setLocalStorage('walletBalance', initialBalance);
+            setLocalStorage('walletTransactions', []);
+            setLocalStorage('walletContacts', []);
+        }
+
+        displayData();
+    });
+</script>
+</body>
+</html>

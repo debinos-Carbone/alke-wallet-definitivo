@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Alke Wallet - Registro</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles-dark.css">
+</head>
+<body>
+<div class="container mt-5" style="max-width: 400px;">
+    <div class="card p-4">
+        <div class="card-header">Registro de usuario</div>
+        <div class="card-body">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control" id="email" placeholder="Ingresa email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" class="form-control" id="password" placeholder="Ingresa contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Registrarse</button>
+            </form>
+            <a href="index.html" class="btn btn-link btn-block mt-3">¿Ya tienes cuenta? Inicia sesión aquí</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script>
+    // ⭐ USO DE JQUERY: $(document).ready() y .on('submit')
+    $(document).ready(function() {
+        $('#registerForm').on('submit', function(event) {
+            event.preventDefault();
+
+            // ⭐ USO DE JQUERY: Selectores $() y .val()
+            const emailInput = $('#email').val();
+            const passwordInput = $('#password').val();
+
+            if (emailInput && passwordInput) {
+                localStorage.setItem('registeredEmail', emailInput);
+                localStorage.setItem('registeredPassword', passwordInput);
+                alert('Usuario registrado con éxito. Ahora puedes iniciar sesión.');
+                window.location.href = 'index.html';
+            } else {
+                alert('Por favor, completa ambos campos.');
+            }
+        });
+    });
+</script>
+</body>
+</html>

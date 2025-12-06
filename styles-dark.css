@@ -1,0 +1,149 @@
+/* Importación de Google Fonts: 'Inter' */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root {
+    /* 🌙 PALETA OSCURA */
+    --primary-color: #00aaff;   /* Azul brillante para acentos */
+    --secondary-color: #66bb6a; /* Verde brillante para ingresos/éxito */
+    --danger-color: #ff6b6b;    /* Rojo brillante para gastos/peligro */
+
+    /* Fondos Oscuros */
+    --background-color: #121212; /* Fondo súper oscuro */
+    --card-bg: #1e1e1e;          /* Gris oscuro para elevación */
+
+    /* Colores de Texto (Claros) */
+    --text-dark: #E0E0E0;      /* Texto principal claro */
+    --text-muted: #a0a0a0;     /* Texto secundario gris */
+
+    /* Sombras (Invertidas para temas oscuros) */
+    --shadow-light: 4px 4px 8px rgba(0, 0, 0, 0.4);
+    --shadow-deep: -4px -4px 8px rgba(40, 40, 40, 0.4);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container.mt-5 {
+    max-width: 600px;
+    padding: 0 15px;
+    margin-top: 3rem !important;
+}
+
+/* Estilo de Tarjetas Oscuro */
+.card {
+    background-color: var(--card-bg);
+    border: none;
+    border-radius: 18px;
+    box-shadow: var(--shadow-light), var(--shadow-deep);
+    transition: transform 0.2s;
+}
+
+.card-header {
+    background-color: transparent;
+    border-bottom: 1px solid #333;
+    color: var(--text-dark);
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Encabezados */
+h2, h4 {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* 💰 Saldo */
+#currentBalance {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* 🏷️ Botones Modernos */
+.btn {
+    border-radius: 12px;
+    font-weight: 600;
+    padding: 12px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    color: #ffffff; /* Asegura que el texto del botón sea blanco */
+}
+
+.btn:active {
+    transform: scale(0.98);
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-info { /* Usado para Enviar Dinero */
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary { /* Usado para Cerrar Sesión / Volver */
+    background-color: var(--text-muted);
+    border-color: var(--text-muted);
+}
+
+/* Botón de enlace */
+.btn-link {
+    color: var(--primary-color) !important;
+}
+
+/* 📜 Lista de Movimientos */
+.list-group-item {
+    background-color: var(--card-bg); /* Fondo de la lista igual al de la tarjeta */
+    color: var(--text-dark);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    padding: 15px;
+    border: 1px solid #333; /* Borde oscuro sutil */
+    transition: background-color 0.1s;
+}
+
+/* Indicadores de color */
+.list-group-item-success {
+    background-color: #1a331f !important; /* Verde oscuro para ingresos */
+    border-left: 5px solid var(--secondary-color);
+}
+
+.list-group-item-danger {
+    background-color: #381a1a !important; /* Rojo oscuro para gastos */
+    border-left: 5px solid var(--danger-color);
+}
+
+/* Formulario */
+.form-control {
+    background-color: #333 !important; /* Fondo del input más claro que la tarjeta */
+    color: var(--text-dark) !important;
+    border: 1px solid #555;
+    border-radius: 10px;
+}
+
+.form-control::placeholder {
+    color: #777;
+}
+
+.form-group label {
+    color: var(--text-muted);
+}
+
+/* Alertas */
+.alert-danger {
+    background-color: var(--danger-color);
+    color: #ffffff;
+    border-color: var(--danger-color);
+}

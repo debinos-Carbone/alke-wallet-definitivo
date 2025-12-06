@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Alke Wallet - Historial de Transacciones</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles-dark.css"> </head>
+<body>
+<div class="container mt-5" style="max-width: 600px;">
+    <div class="card p-4">
+        <h2 class="text-primary mb-4 text-center">Historial de Movimientos</h2>
+
+        <ul class="list-group mb-4" id="transactionsList">
+        </ul>
+
+        <a href="menu.html" class="btn btn-secondary btn-block mt-3">Volver al Menú Principal</a>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<script>
+    function getLocalStorage(key, defaultValue) {
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : defaultValue;
+    }
+
+    // ⭐ USO DE JQUERY: displayTransactions ahora usa selectores jQuery
+    function displayTransactions() {
+        const $transactionsList = $('#transactionsList'); // Selector jQuery
+
+        const transactions = getLocalStorage('walletTransactions', []);
+
+        $transactionsList.empty(); // ⭐ .empty() para limpiar lista
+
+        if (transactions.length === 0) {
+            $transactionsList.append('<li class="list-group-item">No hay movimientos registrados.</li>');
+            return;
+        }
+
+        const reversedTransactions = [...transactions].reverse();
+
+        reversedTransactions.forEach(transaction => {
+            const isIncome = transaction.type === 'depósito' || transaction.type === 'recibido';
+            const amountSign = isIncome ? '+' : '-';
+            const itemClass = isIncome ? 'list-group-item-success' : 'list-group-item-danger';
+            const recipientText = transaction.recipient ? ` a ${transaction.recipient}` : '';
+
+            // ⭐ USO DE JQUERY: .append() para añadir elementos
+            $transactionsList.append(`
+                <li class="list-group-item d-flex justify-content-between align-items-center ${itemClass}">
+                    <div class="flex-grow-1">
+                        <strong>${transaction.type.toUpperCase()}${recipientText}</strong>
+                        <small class="text-muted d-block">${transaction.date}</small>
+                    </div>
+                    <span class="font-weight-bold">
+                        ${amountSign}$${Math.abs(transaction.amount).toFixed(2)}
+                    </span>
+                </li>
+            `);
+        });
+    }
+
+    // ⭐ USO DE JQUERY: $(document).ready() para inicializar
+    $(document).ready(displayTransactions);
+</script>
+</body>
+</html>
